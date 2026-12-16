@@ -51,3 +51,10 @@ empty `app/static/images/`, `data/external/`, and `data/interim/` directories.
 - [Model evaluation report](docs/model_evaluation_report.md)
 - [Project progress tracker](docs/project_progress_tracker.md)
 - [References](docs/references.md)
+
+## Data loading and understanding
+
+The initial inspection in [`notebooks/01_data_profiling.ipynb`](notebooks/01_data_profiling.ipynb)
+loads the source CSV and inspects its sample rows, dimensions, data types, and null counts.
+The dataset contains 2,000 rows and 9 columns: seven `int64` columns and two `float64`
+columns. No pandas null entries were found in this initial check.
