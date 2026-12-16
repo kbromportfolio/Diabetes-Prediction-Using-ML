@@ -58,3 +58,11 @@ The initial inspection in [`notebooks/01_data_profiling.ipynb`](notebooks/01_dat
 loads the source CSV and inspects its sample rows, dimensions, data types, and null counts.
 The dataset contains 2,000 rows and 9 columns: seven `int64` columns and two `float64`
 columns. No pandas null entries were found in this initial check.
+
+## Data profiling
+
+The [profiling notebook](notebooks/01_data_profiling.ipynb) and
+[profiling report](docs/data_profiling_report.md) document the raw dataset checks.
+The source has no null entries, but 1,256 of 2,000 rows are exact repeats beyond
+their first occurrence. Several measurement columns also contain zero values that
+need source validation before cleaning. No records have been removed.
