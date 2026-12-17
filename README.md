@@ -66,3 +66,30 @@ The [profiling notebook](notebooks/01_data_profiling.ipynb) and
 The source has no null entries, but 1,256 of 2,000 rows are exact repeats beyond
 their first occurrence. Several measurement columns also contain zero values that
 need source validation before cleaning. No records have been removed.
+
+# Data cleaning and preparation
+
+The data cleaning workflow is implemented in
+[`scripts/clean_data.py`](scripts/clean_data.py) and can be reproduced with:
+
+```bash
+python scripts/clean_data.py
+```
+
+The cleaning process:
+
+- Loads the raw dataset from [`data/raw/Raw_data_diabetes.csv`](data/raw/Raw_data_diabetes.csv).
+- Converts every required column to its expected numeric data type.
+- Removes 1,256 exact duplicate rows.
+- Converts zero values in `Glucose`, `BloodPressure`, `SkinThickness`, `Insulin`,
+  and `BMI` to missing values, then median-imputes the remaining missing predictor
+  values.
+- Converts invalid negative predictor values to missing values.
+- Removes rows with `Outcome` values outside `0` and `1`.
+- Retains valid extreme observations instead of applying automatic outlier removal.
+
+The cleaned 744-row dataset is saved to
+[`data/processed/diabetes_cleaned.csv`](data/processed/diabetes_cleaned.csv), and the
+transformation details are recorded in
+[`docs/data_cleaning_report.md`](docs/data_cleaning_report.md). The cleaning behavior
+is covered by [`tests/test_data_cleaning.py`](tests/test_data_cleaning.py).
