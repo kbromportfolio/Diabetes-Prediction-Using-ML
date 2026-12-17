@@ -93,3 +93,23 @@ The cleaned 744-row dataset is saved to
 transformation details are recorded in
 [`docs/data_cleaning_report.md`](docs/data_cleaning_report.md). The cleaning behavior
 is covered by [`tests/test_data_cleaning.py`](tests/test_data_cleaning.py).
+
+# Exploratory data analysis
+
+The EDA workflow analyzes the 744-row cleaned dataset and documents:
+
+- Descriptive statistics and target class balance.
+- Predictor distributions for diabetes and non-diabetes groups.
+- Mean predictor values across outcome classes.
+- Pearson correlations and a correlation heatmap.
+- Modeling implications for validation and evaluation.
+
+The reproducible analysis is available in
+[`notebooks/03_exploratory_data_analysis.ipynb`](notebooks/03_exploratory_data_analysis.ipynb),
+with a written summary in [`docs/eda_report.md`](docs/eda_report.md). Figures are
+stored in [`reports/figures/`](reports/figures/), including:
+
+- [`outcome_distribution.png`](reports/figures/outcome_distribution.png)
+- [`feature_distributions.png`](reports/figures/feature_distributions.png)
+- [`correlation_heatmap.png`](reports/figures/correlation_heatmap.png)
+
