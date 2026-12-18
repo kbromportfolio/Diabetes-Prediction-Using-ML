@@ -1,0 +1,33 @@
+{
+  "model_name": "Support vector machine",
+  "target_column": "Outcome",
+  "feature_columns": [
+    "Pregnancies",
+    "Glucose",
+    "BloodPressure",
+    "SkinThickness",
+    "Insulin",
+    "BMI",
+    "DiabetesPedigreeFunction",
+    "Age"
+  ],
+  "training_rows": 595,
+  "held_out_test_rows": 149,
+  "split": {
+    "test_size": 0.2,
+    "random_state": 42,
+    "stratified": true
+  },
+  "cross_validation": {
+    "method": "StratifiedKFold",
+    "folds": 5,
+    "random_state": 42,
+    "selection_metric": "roc_auc",
+    "selected_mean_roc_auc": 0.8348451563872992,
+    "selected_std_roc_auc": 0.043766167175122966,
+    "selected_mean_recall": 0.7520731707317072
+  },
+  "scikit_learn_version": "1.1.2",
+  "model_path": "models/selected_diabetes_classifier.joblib",
+  "comparison_path": "reports/tables/model_comparison.csv"
+}

@@ -124,3 +124,22 @@ categorical encoding is required; the already-binary `Outcome` is retained as
 the target. Numeric predictors are standardized for scale-sensitive models.
 Tree-based models can use the original unscaled split instead.
 
+# Machine learning model development
+
+The supervised classifiers are developed and compared in
+[`notebooks/05_model_development.ipynb`](notebooks/05_model_development.ipynb).
+The notebook evaluates a prior-only baseline, logistic regression, K-nearest
+neighbors, support vector machine, decision tree, random forest, and gradient
+boosting with five-fold stratified cross-validation on the training partition.
+Preprocessing is fitted within each fold; the held-out test set is reserved for
+the evaluation stage. The highest mean cross-validated ROC-AUC selects the model,
+with recall reported as a complementary metric.
+
+Running the notebook refits the selected preprocessing-and-classifier pipeline on
+the full training partition and writes
+[`selected_diabetes_classifier.joblib`](models/selected_diabetes_classifier.joblib),
+[`model_metadata.json`](models/model_metadata.json), and the cross-validation
+results to [`model_comparison.csv`](reports/tables/model_comparison.csv).
+The metadata records the scikit-learn version used to create the model; regenerate
+the artifact after changing scikit-learn versions, since serialized estimators are
+not guaranteed to be portable across versions.
