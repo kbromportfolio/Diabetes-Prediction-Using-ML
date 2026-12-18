@@ -113,3 +113,14 @@ stored in [`reports/figures/`](reports/figures/), including:
 - [`feature_distributions.png`](reports/figures/feature_distributions.png)
 - [`correlation_heatmap.png`](reports/figures/correlation_heatmap.png)
 
+# Feature preparation and train-test split
+
+The reproducible preprocessing workflow is in
+[`notebooks/04_feature_preparation.ipynb`](notebooks/04_feature_preparation.ipynb).
+It separates the predictors from `Outcome`, creates a stratified 80/20
+train-test split with a fixed random seed, and fits preprocessing on the training
+data only. The cleaned dataset contains only numeric predictors, so no feature
+categorical encoding is required; the already-binary `Outcome` is retained as
+the target. Numeric predictors are standardized for scale-sensitive models.
+Tree-based models can use the original unscaled split instead.
+
