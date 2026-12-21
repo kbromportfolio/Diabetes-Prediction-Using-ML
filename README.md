@@ -161,3 +161,22 @@ and updates the
 and ROC curve under [`reports/figures/`](reports/figures/). The
 cross-validation comparison remains in
 [`model_comparison.csv`](reports/tables/model_comparison.csv).
+
+# Flask prediction demonstration
+
+Start the local demonstration from the project root:
+
+```bash
+python run.py
+```
+
+Open `http://127.0.0.1:5000/` to enter the eight model features. The app validates
+the inputs and uses the saved preprocessing-and-classifier pipeline. Inputs are
+not stored. The output is educational only and is not medical advice or a
+clinical risk assessment.
+
+The same model can be called from the command line by supplying all eight values:
+
+```bash
+python scripts/predict.py --pregnancies 2 --glucose 138 --bloodpressure 62 --skinthickness 35 --insulin 126 --bmi 33.6 --diabetespedigreefunction 0.127 --age 47
+```

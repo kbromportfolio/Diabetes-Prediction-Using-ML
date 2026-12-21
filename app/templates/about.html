@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+
+{% block title %}About | Diabetes Prediction Demo{% endblock %}
+
+{% block content %}
+<section class="intro">
+  <p class="eyebrow">About this project</p>
+  <h1>A portfolio machine-learning demonstration</h1>
+  <p>This Flask interface uses the saved classifier developed for this project
+    to demonstrate a binary prediction workflow.</p>
+</section>
+
+<section class="panel">
+  <h2>How the demonstration works</h2>
+  <ul class="about-list">
+    <li>Eight health-related features are submitted through a validated form.</li>
+    <li>The saved preprocessing and classifier pipeline generates a model class
+      and an estimated positive-class probability.</li>
+    <li>Input values are used for the current response and are not persisted.</li>
+  </ul>
+  <p>The model was trained on a limited dataset and may not generalize to other
+    populations or settings. Its probability output is not a calibrated clinical
+    risk score.</p>
+</section>
+{% endblock %}

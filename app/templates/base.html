@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Educational diabetes prediction demonstration.">
+  <title>{% block title %}Diabetes Prediction Demo{% endblock %}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+  <script src="{{ url_for('static', filename='js/script.js') }}" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="{{ url_for('main.index') }}">Diabetes Prediction Demo</a>
+      <nav aria-label="Main navigation">
+        <a href="{{ url_for('main.index') }}">Prediction</a>
+        <a href="{{ url_for('main.about') }}">About</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="page-content">
+    {% block content %}{% endblock %}
+  </main>
+
+  <footer class="site-footer">
+    <p><strong>Educational use only.</strong> This tool is not a medical device,
+      diagnosis, or substitute for professional medical advice.</p>
+  </footer>
+</body>
+</html>

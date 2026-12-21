@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+
+{% block title %}Prediction form | Diabetes Prediction Demo{% endblock %}
+
+{% block content %}
+<section class="intro">
+  <p class="eyebrow">Machine-learning demonstration</p>
+  <h1>Explore a model prediction</h1>
+  <p>Enter all eight features used by the trained classifier. The result is an
+    educational model output, not a medical assessment.</p>
+</section>
+
+<section class="panel" aria-labelledby="form-heading">
+  <h2 id="form-heading">Health measurements</h2>
+  {% if errors %}
+  <div class="form-summary" role="alert">
+    Please correct the highlighted fields and submit the form again.
+  </div>
+  {% endif %}
+
+  <form method="post" action="{{ url_for('main.index') }}" class="prediction-form">
+    <div class="field-grid">
+      {% for field in fields %}
+      {% set error = errors.get(field.name) %}
+      <div class="field">
+        <label for="{{ field.name }}">{{ field.label }}
+          <span class="unit">({{ field.unit }})</span>
+        </label>
+        <input
+          id="{{ field.name }}"
+          name="{{ field.name }}"
+          type="number"
+          inputmode="decimal"
+          step="{{ field.step }}"
+          min="{{ field.min }}"
+          value="{{ form_data.get(field.name, '') if form_data else '' }}"
+          {% if error %}aria-invalid="true" aria-describedby="{{ field.name }}-error"{% endif %}
+          required>
+        <span class="field-error" id="{{ field.name }}-error" {% if not error %}hidden{% endif %}>{{ error or '' }}</span>
+      </div>
+      {% endfor %}
+    </div>
+    <button class="button button-primary" type="submit">Get model prediction</button>
+  </form>
+</section>
+
+<p class="privacy-note">Values are processed to generate this response and are not saved by this demo.</p>
+{% endblock %}

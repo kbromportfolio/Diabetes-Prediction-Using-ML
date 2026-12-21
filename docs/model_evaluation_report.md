@@ -10,19 +10,19 @@ The model was trained on 595 records and evaluated on 149 held-out records using
 | --- | --- | --- | --- | --- | --- | --- |
 | Support vector machine | 0.835 | 0.044 | 0.758 | 0.618 | 0.752 | 0.678 |
 | Logistic regression | 0.830 | 0.068 | 0.748 | 0.609 | 0.717 | 0.659 |
-| Random forest | 0.816 | 0.051 | 0.753 | 0.646 | 0.609 | 0.624 |
-| Gradient boosting | 0.807 | 0.059 | 0.739 | 0.636 | 0.544 | 0.585 |
+| Random forest | 0.817 | 0.053 | 0.738 | 0.602 | 0.678 | 0.636 |
+| Gradient boosting | 0.808 | 0.059 | 0.741 | 0.639 | 0.554 | 0.592 |
 | K-nearest neighbors | 0.784 | 0.045 | 0.738 | 0.621 | 0.585 | 0.602 |
-| Decision tree | 0.726 | 0.067 | 0.677 | 0.523 | 0.628 | 0.570 |
+| Decision tree | 0.727 | 0.067 | 0.677 | 0.523 | 0.628 | 0.570 |
 | Dummy baseline | 0.500 | 0.000 | 0.661 | 0.000 | 0.000 | 0.000 |
 
 ## Held-out test comparison
 
 | Model | Accuracy | Precision | Recall | F1 | ROC-AUC |
 | --- | --- | --- | --- | --- | --- |
+| Random forest | 0.765 | 0.638 | 0.725 | 0.679 | 0.814 |
+| Gradient boosting | 0.738 | 0.658 | 0.490 | 0.562 | 0.813 |
 | Support vector machine | 0.738 | 0.594 | 0.745 | 0.661 | 0.812 |
-| Random forest | 0.772 | 0.681 | 0.627 | 0.653 | 0.810 |
-| Gradient boosting | 0.732 | 0.641 | 0.490 | 0.556 | 0.809 |
 | Logistic regression | 0.745 | 0.618 | 0.667 | 0.642 | 0.804 |
 | K-nearest neighbors | 0.752 | 0.667 | 0.549 | 0.602 | 0.787 |
 | Decision tree | 0.705 | 0.549 | 0.765 | 0.639 | 0.751 |
