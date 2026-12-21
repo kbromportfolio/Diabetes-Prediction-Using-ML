@@ -143,3 +143,21 @@ results to [`model_comparison.csv`](reports/tables/model_comparison.csv).
 The metadata records the scikit-learn version used to create the model; regenerate
 the artifact after changing scikit-learn versions, since serialized estimators are
 not guaranteed to be portable across versions.
+
+# Model evaluation and comparison
+
+The held-out evaluation workflow compares the developed classifiers using
+accuracy, precision, recall, F1-score, and ROC-AUC. Run it from the project
+root with:
+
+```bash
+python scripts/evaluate_models.py
+```
+
+The evaluation writes
+[`held_out_model_evaluation.csv`](reports/tables/held_out_model_evaluation.csv)
+and updates the
+[`model_evaluation_report.md`](docs/model_evaluation_report.md), confusion matrix,
+and ROC curve under [`reports/figures/`](reports/figures/). The
+cross-validation comparison remains in
+[`model_comparison.csv`](reports/tables/model_comparison.csv).
