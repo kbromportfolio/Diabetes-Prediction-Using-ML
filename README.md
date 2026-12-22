@@ -49,6 +49,8 @@ empty `app/static/images/`, `data/external/`, and `data/interim/` directories.
 - [Exploratory data analysis report](docs/eda_report.md)
 - [Model development report](docs/model_development_report.md)
 - [Model evaluation report](docs/model_evaluation_report.md)
+- [Project time management](docs/project_time_management.md)
+- [Limitations](docs/limitations.md)
 - [Project progress tracker](docs/project_progress_tracker.md)
 - [References](docs/references.md)
 

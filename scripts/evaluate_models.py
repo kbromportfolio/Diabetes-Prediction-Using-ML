@@ -14,6 +14,8 @@ from sklearn.linear_model import LogisticRegression
 from sklearn.metrics import (
     ConfusionMatrixDisplay,
     accuracy_score,
+    balanced_accuracy_score,
+    classification_report,
     confusion_matrix,
     f1_score,
     precision_score,
@@ -22,6 +24,7 @@ from sklearn.metrics import (
     roc_curve,
 )
 from sklearn.neighbors import KNeighborsClassifier
+from sklearn.naive_bayes import GaussianNB
 from sklearn.pipeline import Pipeline
 from sklearn.preprocessing import OneHotEncoder, StandardScaler
 from sklearn.svm import SVC
@@ -73,6 +76,10 @@ def candidate_pipelines(X_train: pd.DataFrame) -> dict[str, Pipeline]:
         ),
         "K-nearest neighbors": (
             KNeighborsClassifier(n_neighbors=5),
+            True,
+        ),
+        "Naive Bayes": (
+            GaussianNB(),
             True,
         ),
         "Support vector machine": (
@@ -168,6 +175,7 @@ def evaluate():
             {
                 "model": name,
                 "accuracy": accuracy_score(y_test, predictions),
+                "balanced_accuracy": balanced_accuracy_score(y_test, predictions),
                 "precision": precision_score(y_test, predictions, zero_division=0),
                 "recall": recall_score(y_test, predictions, zero_division=0),
                 "f1": f1_score(y_test, predictions, zero_division=0),
@@ -220,6 +228,7 @@ def evaluate():
         held_out,
         selected_held_out,
         cm,
+        classification_report(y_test, predictions, digits=3),
     )
     (docs_dir / "model_evaluation_report.md").write_text(report, encoding="utf-8")
 
@@ -236,6 +245,7 @@ def render_report(
     held_out: pd.DataFrame,
     selected_held_out: pd.Series,
     cm: np.ndarray,
+    selected_classification_report: str,
 ) -> str:
     cv_table = cv_results[
         [
@@ -243,6 +253,7 @@ def render_report(
             "roc_auc_mean",
             "roc_auc_std",
             "accuracy_mean",
+            *(["balanced_accuracy_mean"] if "balanced_accuracy_mean" in cv_results.columns else []),
             "precision_mean",
             "recall_mean",
             "f1_mean",
@@ -253,6 +264,7 @@ def render_report(
         "ROC-AUC Mean",
         "ROC-AUC Std",
         "Accuracy",
+        *(["Balanced Accuracy"] if "balanced_accuracy_mean" in cv_results.columns else []),
         "Precision",
         "Recall",
         "F1",
@@ -260,7 +272,15 @@ def render_report(
     cv_table = cv_table.round(3)
 
     held_table = held_out.copy()
-    held_table.columns = ["Model", "Accuracy", "Precision", "Recall", "F1", "ROC-AUC"]
+    held_table.columns = [
+        "Model",
+        "Accuracy",
+        "Balanced Accuracy",
+        "Precision",
+        "Recall",
+        "F1",
+        "ROC-AUC",
+    ]
     held_table = held_table.round(3)
 
     def markdown_table(table: pd.DataFrame) -> str:
@@ -298,6 +318,7 @@ def render_report(
         "| Metric | Held-out result |\n"
         "|---|---:|\n"
         f"| Accuracy | {selected_held_out['accuracy']:.3f} |\n"
+        f"| Balanced accuracy | {selected_held_out['balanced_accuracy']:.3f} |\n"
         f"| Precision | {selected_held_out['precision']:.3f} |\n"
         f"| Recall | {selected_held_out['recall']:.3f} |\n"
         f"| F1-score | {selected_held_out['f1']:.3f} |\n"
@@ -307,6 +328,10 @@ def render_report(
         f"- False positives: {cm[0, 1]}\n"
         f"- False negatives: {cm[1, 0]}\n"
         f"- True positives: {cm[1, 1]}\n\n"
+        "### Classification report\n\n"
+        "```text\n"
+        f"{selected_classification_report.rstrip()}\n"
+        "```\n\n"
         "![Confusion matrix](../reports/figures/confusion_matrix.png)\n\n"
         "![ROC curve](../reports/figures/roc_curve.png)\n\n"
         "## Interpretation\n\n"

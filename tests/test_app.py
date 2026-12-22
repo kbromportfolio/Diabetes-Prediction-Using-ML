@@ -31,6 +31,17 @@ VALID_FORM = {
 }
 
 
+def test_prediction_form_loads_all_fields():
+    app = create_app({"TESTING": True, "MODEL": FakeModel()})
+    client = app.test_client()
+
+    response = client.get("/")
+
+    assert response.status_code == 200
+    for name in FEATURE_NAMES:
+        assert f'name="{name}"'.encode() in response.data
+
+
 def test_validate_form_data_rejects_missing_invalid_and_non_finite_values():
     form_data = VALID_FORM.copy()
     form_data["Pregnancies"] = "1.5"
