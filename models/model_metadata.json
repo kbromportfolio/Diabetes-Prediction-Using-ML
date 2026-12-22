@@ -27,7 +27,7 @@
     "selected_std_roc_auc": 0.043766167175122966,
     "selected_mean_recall": 0.7520731707317072
   },
-  "scikit_learn_version": "1.10.0",
+  "scikit_learn_version": "1.4.2",
   "model_path": "models/selected_diabetes_classifier.joblib",
   "comparison_path": "reports/tables/model_comparison.csv"
 }

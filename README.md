@@ -20,8 +20,6 @@ and results are collected in [`docs/`](docs/).
 |-- app/                 # Flask application, templates, CSS, JavaScript, and images
 |-- config/              # Application configuration
 |-- data/
-|   |-- external/        # External data sources
-|   |-- interim/         # Intermediate data products
 |   |-- processed/       # Cleaned data used by the project
 |   `-- raw/             # Original source data
 |-- docs/                # Project planning, dataset, and analysis documentation
@@ -38,7 +36,7 @@ and results are collected in [`docs/`](docs/).
 ```
 
 Git does not retain empty directories, so `.gitkeep` placeholders preserve the
-empty `app/static/images/`, `data/external/`, and `data/interim/` directories.
+empty `app/static/images/` directory.
 
 ## Documentation
 
