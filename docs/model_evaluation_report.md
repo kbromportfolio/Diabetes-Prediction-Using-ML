@@ -72,3 +72,29 @@ weighted avg      0.760     0.738     0.744       149
 The support vector machine had the highest mean cross-validation ROC-AUC and was refitted on the full training partition. Its held-out metrics provide an unbiased estimate of final performance. Recall is particularly important for this educational diabetes prediction use case because false negatives mean a person who may have diabetes could be missed.
 
 This project is educational and is not a substitute for clinical diagnosis or professional medical advice.
+
+## Results
+
+The support vector machine was selected on cross-validation ROC-AUC. It exceeded
+the dummy baseline and every compared candidate under held-out ROC-AUC, while
+random forest produced the highest held-out accuracy and ROC-AUC in the
+candidate-held-out table. The held-out SVM recall of 0.745 was the second
+highest among modeled candidates and its balanced accuracy was 0.740.
+
+## Limitations
+
+The held-out estimate comes from one 149-record partition. It does not establish
+generalization to an external population or provide confidence intervals,
+calibration performance, subgroup performance, or prospective validation.
+Repeated and imputed source records, a limited sample, and absent clinical
+provenance may cause optimistic or biased estimates. The model threshold and
+probability output have not been clinically calibrated.
+
+## Conclusions
+
+The SVM is a reasonable portfolio-classifier candidate for this dataset, but it
+is not validated for diagnosis. Its 0.745 recall and 13 held-out false negatives
+show that it can miss diabetes outcomes despite useful ranking performance.
+Future work should use external validation, missingness indicators, threshold
+analysis, calibration, subgroup auditing, and clinician-reviewed deployment
+criteria before any clinical consideration.

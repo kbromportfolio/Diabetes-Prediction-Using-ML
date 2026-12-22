@@ -74,6 +74,7 @@ The selected support vector machine has:
 | Metric | Held-out value |
 | --- | ---: |
 | Accuracy | 0.738 |
+| Balanced accuracy | 0.740 |
 | Precision | 0.594 |
 | Recall | 0.745 |
 | F1-score | 0.661 |
@@ -98,5 +99,6 @@ analysis, bootstrap confidence intervals, or prospective validation.
 - Inputs are not stored by the demonstrated application, but data protection,
   consent, regulatory compliance, and responsible disclosure have not been
   established.
-- The serialized model depends on scikit-learn 1.10.0. It should be regenerated
+- The serialized model depends on the scikit-learn version recorded in
+  `models/model_metadata.json`. It should be regenerated
   and retested after changing the library or execution environment.

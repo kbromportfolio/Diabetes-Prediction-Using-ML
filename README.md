@@ -131,7 +131,7 @@ Tree-based models can use the original unscaled split instead.
 The supervised classifiers are developed and compared in
 [`notebooks/05_model_development.ipynb`](notebooks/05_model_development.ipynb).
 The notebook evaluates a prior-only baseline, logistic regression, K-nearest
-neighbors, support vector machine, decision tree, random forest, and gradient
+neighbors, Naive Bayes, support vector machine, decision tree, random forest, and gradient
 boosting with five-fold stratified cross-validation on the training partition.
 Preprocessing is fitted within each fold; the held-out test set is reserved for
 the evaluation stage. The highest mean cross-validated ROC-AUC selects the model,
@@ -149,7 +149,7 @@ not guaranteed to be portable across versions.
 # Model evaluation and comparison
 
 The held-out evaluation workflow compares the developed classifiers using
-accuracy, precision, recall, F1-score, and ROC-AUC. Run it from the project
+accuracy, balanced accuracy, precision, recall, F1-score, and ROC-AUC. Run it from the project
 root with:
 
 ```bash
@@ -163,6 +163,47 @@ and updates the
 and ROC curve under [`reports/figures/`](reports/figures/). The
 cross-validation comparison remains in
 [`model_comparison.csv`](reports/tables/model_comparison.csv).
+
+# Results, limitations, and conclusions
+
+## Results
+
+The support vector machine was selected because it achieved the highest mean
+five-fold cross-validation ROC-AUC (0.835). On the reserved 149-record test
+partition, it achieved:
+
+- Accuracy: 0.738
+- Balanced accuracy: 0.740
+- Precision: 0.594
+- Recall: 0.745
+- F1-score: 0.661
+- ROC-AUC: 0.812
+
+The confusion matrix contained 72 true negatives, 26 false positives, 13 false
+negatives, and 38 true positives. The selected model therefore missed 13 of 51
+positive held-out outcomes and correctly identified 38.
+
+## Limitations
+
+The dataset is limited to 744 cleaned records after exact-deduplication, and the
+repository does not document a collection protocol or original source licensing.
+Zero-value handling and median imputation are assumptions rather than
+clinician-validated transformations. The held-out partition is a single split,
+with no external-population validation, calibration analysis, subgroup
+analysis, or confidence intervals. The probability is not a calibrated clinical
+risk score. The Flask app is a local demonstration and is not production-ready
+or medically validated.
+
+## Conclusions
+
+The project demonstrates a complete reproducible pipeline from profiling and
+cleaning through cross-validation, held-out evaluation, artifact serialization,
+and Flask demonstration. The support vector machine is the strongest candidate
+among the tested classifiers under the selected mean ROC-AUC criterion, but its
+performance is not sufficient for a diagnostic claim. Recall is important for
+this educational use case, but false negatives and false positives remain
+substantial. The model should not be used for diagnosis or patient care without
+external clinical validation and independent review.
 
 # Flask prediction demonstration
 
